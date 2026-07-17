@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: greentea
+      POSTGRES_PASSWORD: greentea
+      POSTGRES_DB: greentea
+    ports:
+      - "5432:5432"
+    volumes:
+      - greentea_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U greentea"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./server
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg2://greentea:greentea@db:5432/greentea
+      CORS_ORIGINS: "http://localhost:5173,http://localhost:4173,http://localhost:4321"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  greentea_pgdata:

@@ -1,0 +1,103 @@
+export const teas = [
+  {
+    id: 1,
+    name: "Himalayan Evergreen",
+    alt: "also: Himalayan Shiiba",
+    garden: "Jun Chiyabari Tea Estate",
+    district: "Hile, Dhankuta",
+    lon: 87.33,
+    lat: 26.83,
+    elevation: "1,600–2,200 m",
+    harvest: "Apr–Nov, best spring flush",
+    tasting:
+      "Bright and grassy, light body; the estate's rare Himalayan Shiiba — grown from a gifted Japanese cultivar — leans umami and seaweed-like instead.",
+    story:
+      "Brothers Lochan and Bachan Gyawali carved this 75-hectare garden out of three divisions of hillside above Hile in 2001, naming it Jun Chiyabari — “moonlit tea garden” — partly for their father Chandra, whose own name means moon. Years later a Japanese tea-trade friend gifted them cuttings of a Yabukita-descended cultivar; the resulting Himalayan Shiiba is thought to be the only Japanese-varietal green tea grown anywhere in Nepal.",
+    buy: [
+      { label: "Happy Earth Tea", url: "https://happyearthtea.com/products/himalayan-evergreen-nepal-green-tea-jun-chiyabari-tea-estate" },
+      { label: "Jun Chiyabari direct", url: "https://junchiyabari.com/" },
+    ],
+  },
+  {
+    id: 2,
+    name: "Guranse Emerald Green",
+    alt: "",
+    garden: "Guranse Tea Estate",
+    district: "Hile, Dhankuta",
+    lon: 87.30,
+    lat: 26.80,
+    elevation: "up to ~2,200 m",
+    harvest: "Spring & autumn flush",
+    tasting: "Mellow and sweet with delicate grassy notes; tightly rolled, silvery-tipped whole leaf.",
+    story:
+      "Guranse takes its name from the rhododendron — Nepal's national flower — that lights the surrounding ridges red and pink each spring. Planted from roughly 1,000 up to 2,200 metres, it's regularly cited among the highest tea gardens on Earth, high enough that the leaf grows slowly and concentrates flavor. The green is lightly rolled and hand-sorted so whole leaves survive intact, trading processing speed for a cleaner cup.",
+    buy: [{ label: "Guranse Tea direct", url: "https://guransetea.com.np/product-category/green-tea/" }],
+  },
+  {
+    id: 3,
+    name: "Tinjure Gunpowder Green",
+    alt: "",
+    garden: "Tinjure Tea Cooperative",
+    district: "Tinjure–Antu Danda ridge, Ilam / Terhathum",
+    lon: 87.72,
+    lat: 26.87,
+    elevation: "~1,700–2,300 m",
+    harvest: "Spring flush",
+    tasting:
+      "Rich and savory-grassy; the tightly rolled pellets unfurl gradually, giving several distinct infusions from one steep.",
+    story:
+      "Tinjure Danda is better known to Nepali hikers as a rhododendron and sunrise viewpoint than a tea address. The smallholders who farm its slopes roll their leaf into tight gunpowder-style pellets — a shape borrowed from Chinese green tea and almost unheard of elsewhere in the eastern hills — then sell direct to specialty buyers through their own cooperative, sidestepping the bulk CTC market most small growers nearby still rely on.",
+    buy: [{ label: "Rare Tea Company", url: "https://rareteacompany.com/en-us/products/nepalese-gunpowder-green" }],
+  },
+  {
+    id: 4,
+    name: "Golden Kanyam Green",
+    alt: "",
+    garden: "Kanyam Tea Estate (NTDC)",
+    district: "Fikkal, Ilam",
+    lon: 87.90,
+    lat: 26.80,
+    elevation: "~1,800 m+",
+    harvest: "Apr–Nov",
+    tasting: "Floral and fruity with a honeyed, faintly woody finish.",
+    story:
+      "Called the “Queen of Nepal's tea gardens,” Kanyam occupies the highest ground in Ilam district, on the foothills of Kanchenjunga. Its first bushes went in during 1971 under a state-led program that traced back to a foundation laid by King Birendra himself, part of a royal push to give the eastern hills an alternative to subsistence farming. Its 216 terraced hectares are still run as a national garden, and its rows along the Ilam–Kanyam highway are a regular stop for domestic tourists walking the bushes at sunrise.",
+    buy: [
+      { label: "Nepali Tea Traders", url: "https://www.nepaliteatraders.com/collections/loose-leaf-tea-green-tea" },
+      { label: "Teabox (Kanyam estate)", url: "https://www.teabox.com/collections/estates-nepal-kanyam" },
+    ],
+  },
+  {
+    id: 5,
+    name: "Himalayan Mist",
+    alt: "also sold as: Kanchanjangha Verde",
+    garden: "Kanchanjangha Tea Estate & Research Centre",
+    district: "Fikkal, Ilam",
+    lon: 87.87,
+    lat: 26.83,
+    elevation: "1,600–2,100 m",
+    harvest: "First flush, Mar–Apr",
+    tasting: "Floral aroma with subtle fruit, grass and a nutty finish.",
+    story:
+      "In 1984, Deepak Prakash Banskota organized more than a hundred smallholders to pool their marginal plots into a single cooperative garden — inspired, he's said, by a stop at a Darjeeling tea worker's home when he was fifteen. The result became Nepal's first certified-organic tea estate and remains its only Fairtrade-certified one, with roughly 600 farmers employed directly and indirectly. Tea makers who crossed over from Darjeeling in the early 1990s helped refine the process behind Verde — Nepal's first organic green tea.",
+    buy: [
+      { label: "Nepal Tea Collective", url: "https://nepalteacollective.com/products/green-tea" },
+      { label: "Kanchanjangha Estate direct", url: "https://organickte.com/" },
+    ],
+  },
+  {
+    id: 6,
+    name: "Ganesha Green",
+    alt: "",
+    garden: "Smallholder network — Baraha, La Mandala & Jasbirey",
+    district: "Mai Valley, Ilam",
+    lon: 87.93,
+    lat: 26.91,
+    elevation: "1,370–1,830 m",
+    harvest: "Spring flush",
+    tasting: "Fine, medium-bodied pluck with an unusual marine, kelp-like note among Himalayan greens.",
+    story:
+      "Rather than one estate, Ganesha Green is pooled from several family-run gardens around Ilam's Mai Valley, bought directly by Nepal Tea Collective's founders without an auction middleman in between. It's named for the elephant-headed deity watched over at the crossroads shrines along these farm trails, where pluckers traditionally set aside a pinch of the first spring flush before the rest goes to the withering troughs.",
+    buy: [{ label: "Nepal Tea Collective", url: "https://nepalteacollective.com/collections/organic-green-tea" }],
+  },
+];

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>green-tea-nepal — analytics</title>
+<style>
+  :root {
+    --bg: #101a13; --surface: #17231a; --surface-2: #1d2c20; --ink: #e9efe1;
+    --ink-soft: #aec0a6; --ink-faint: #7f9376; --line: #2c3d2c; --moss: #a9c9ac;
+    --marigold: #ff8a3d; --marigold-ink: #2a1206;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    padding: 40px 24px 80px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .sub { color: var(--ink-faint); font-size: 0.86rem; margin-bottom: 32px; }
+  .stat-row { display: flex; gap: 14px; margin-bottom: 32px; flex-wrap: wrap; }
+  .stat-tile {
+    flex: 1 1 160px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px 18px;
+  }
+  .stat-tile .num { font-size: 1.7rem; font-variant-numeric: tabular-nums; color: var(--marigold); }
+  .stat-tile .label { font-size: 0.76rem; color: var(--ink-faint); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px 22px; margin-bottom: 20px;
+  }
+  .panel h2 { font-size: 1rem; margin: 0 0 14px; color: var(--ink); }
+  .bar-row { display: grid; grid-template-columns: 1fr 3fr auto; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.86rem; }
+  .bar-row .name { color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-track { display: block; background: var(--surface-2); border-radius: 999px; height: 8px; overflow: hidden; }
+  .bar-fill { display: block; background: var(--marigold); height: 100%; border-radius: 999px; min-width: 3px; }
+  .bar-row .count { font-variant-numeric: tabular-nums; color: var(--ink-faint); font-size: 0.78rem; text-align: right; }
+  .empty { color: var(--ink-faint); font-size: 0.86rem; padding: 6px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); }
+  th { color: var(--ink-faint); font-weight: 500; text-transform: uppercase; font-size: 0.68rem; letter-spacing: 0.05em; }
+  td { color: var(--ink-soft); }
+  .type-pill {
+    display: inline-block; font-size: 0.68rem; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--ink-faint);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Queue &amp; sourcing analytics</h1>
+  <div class="sub">Live event counts from the green-tea-nepal site. Refreshes every 30s.</div>
+
+  <div class="stat-row" id="stats"></div>
+
+  <div class="panel">
+    <h2>Most viewed teas</h2>
+    <div id="mostViewed"></div>
+  </div>
+  <div class="panel">
+    <h2>Most queued teas</h2>
+    <div id="mostQueued"></div>
+  </div>
+  <div class="panel">
+    <h2>Top retailer click-throughs</h2>
+    <div id="topRetailers"></div>
+  </div>
+  <div class="panel">
+    <h2>Recent activity</h2>
+    <div id="recent"></div>
+  </div>
+</div>
+
+<script>
+function timeAgo(iso) {
+  const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+  if (s < 60) return Math.floor(s) + "s ago";
+  if (s < 3600) return Math.floor(s / 60) + "m ago";
+  if (s < 86400) return Math.floor(s / 3600) + "h ago";
+  return Math.floor(s / 86400) + "d ago";
+}
+
+function renderBars(el, items, emptyText) {
+  if (!items.length) {
+    el.innerHTML = `<div class="empty">${emptyText}</div>`;
+    return;
+  }
+  const max = Math.max(...items.map((i) => i.count));
+  el.innerHTML = items
+    .map(
+      (i) => `
+    <div class="bar-row">
+      <span class="name" title="${i.label}">${i.label}</span>
+      <span class="bar-track"><span class="bar-fill" style="width:${(i.count / max) * 100}%"></span></span>
+      <span class="count">${i.count}</span>
+    </div>`
+    )
+    .join("");
+}
+
+async function refresh() {
+  try {
+    const res = await fetch("/api/stats/summary");
+    const data = await res.json();
+
+    document.getElementById("stats").innerHTML = `
+      <div class="stat-tile"><div class="num">${data.total_events}</div><div class="label">Total events</div></div>
+      <div class="stat-tile"><div class="num">${data.unique_sessions}</div><div class="label">Unique sessions</div></div>
+    `;
+
+    renderBars(document.getElementById("mostViewed"), data.most_viewed, "No views tracked yet.");
+    renderBars(document.getElementById("mostQueued"), data.most_queued, "No queue activity yet — add a tea to the queue on the site.");
+    renderBars(document.getElementById("topRetailers"), data.top_retailers, "No retailer click-throughs yet.");
+
+    const recentEl = document.getElementById("recent");
+    if (!data.recent.length) {
+      recentEl.innerHTML = `<div class="empty">Nothing logged yet.</div>`;
+    } else {
+      recentEl.innerHTML = `
+        <table>
+          <thead><tr><th>Event</th><th>Tea</th><th>Retailer</th><th>When</th></tr></thead>
+          <tbody>
+            ${data.recent
+              .map(
+                (r) => `<tr>
+                  <td><span class="type-pill">${r.type}</span></td>
+                  <td>${r.tea_name || "—"}</td>
+                  <td>${r.retailer_label || "—"}</td>
+                  <td>${timeAgo(r.created_at)}</td>
+                </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>`;
+    }
+  } catch (e) {
+    document.getElementById("stats").innerHTML = `<div class="empty">Couldn't reach the API. Is the server running?</div>`;
+  }
+}
+
+refresh();
+setInterval(refresh, 30000);
+</script>
+</body>
+</html>
